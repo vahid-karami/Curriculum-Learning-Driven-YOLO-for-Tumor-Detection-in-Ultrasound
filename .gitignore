@@ -1,0 +1,10 @@
+# data and training outputs (large, and OASBUD may not be redistributed)
+curriculum_yolo/
+yolov5/
+*.mat
+*.pt
+runs/
+__pycache__/
+.ipynb_checkpoints/
+# keep the exported demo model if you want it in the repo: remove the next line
+app/best.onnx
