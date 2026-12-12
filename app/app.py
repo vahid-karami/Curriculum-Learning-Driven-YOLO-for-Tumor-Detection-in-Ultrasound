@@ -57,6 +57,7 @@ def detect(image, conf_thres=0.25, iou_thres=0.45):
     out, lines = rgb.copy(), []
     for i in np.array(idx).flatten():
         x1, y1, w, h = boxes[i].astype(int)
+        x1, y1 = max(0, x1), max(0, y1)          # keep boxes inside the image
         color = (255, 0, 0) if cls[i] else (255, 165, 0)
         cv2.rectangle(out, (x1, y1), (x1 + w, y1 + h), color, 2)
         cv2.putText(out, f"{CLASS_NAMES[cls[i]]} {score[i]:.2f}", (x1, max(15, y1 - 6)),
